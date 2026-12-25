@@ -1,0 +1,30 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 110MB
+  application:
+    name: streamly
+  datasource:
+    url: jdbc:mysql://localhost:3306/streamly
+    username: root
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+
+jwt:
+  secret: streamly-local-demo-secret-key-xxxxx-xxxx-xxxxxx-xxxxxx
+  expiration: 900000            # 15 minute
+  refresh-expiration: 604800000 # 7 din
+
+
+aws:
+  region: ap-south-1
+  s3:
+    bucket: streamly-app-2026
+
